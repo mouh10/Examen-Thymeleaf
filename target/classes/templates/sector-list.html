@@ -1,0 +1,190 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">App</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="/css/main.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        label {
+            flex: 1 1 100%;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+        .btn-edit {
+            background-color: #f39c12;
+            margin-right: 5px;
+        }
+        .btn-edit a {
+            text-decoration: none;
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #d68910;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Beatz-Application</h1>
+    <nav>
+        <a th:href="@{/}">Accueil</a>
+        <a th:href="@{/sectors}">Secteurs</a>
+        <a th:href="@{/classes}">Classes</a>
+    </nav>
+</header>
+
+<div class="container" th:fragment="content">
+    <div>
+        <h2>Create Sector</h2>
+        <form th:action="@{${sector.id} != null ? '/sectors/' + ${sector.id} + '/edit' : '/sectors'}"
+              method="post" th:object="${sector}">
+        <label>
+                Name:
+                <input type="text" th:field="*{name}" required>
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+            </label>
+            <div style="text-align:center; flex-basis:100%;">
+                <button type="submit">Save</button>
+            </div>
+        </form>
+
+        <h2>List of Sectors</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${sectors}">
+                <td th:text="${s.id}">1</td>
+                <td th:text="${s.name}">Name</td>
+                <td>
+                    <button class="btn-edit">
+                        <a th:href="@{/sectors/{id}/edit(id=${s.id})}">Edit</a>
+                    </button>
+                    <form th:action="@{/sectors/{id}/delete(id=${s.id})}" method="post"
+                          style="display:inline;" onsubmit="return confirm('Delete?')">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2025 Mohamed Devopto — Tous droits réservés.
+</footer>
+</body>
+</html>
